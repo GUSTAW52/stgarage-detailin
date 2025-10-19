@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ST-Garage Detailing</title>
+  <meta name="description" content="Profesjonalny detailing samochodowy — ST-Garage Detailing. Perfekcja w każdym detalu." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg:#0b0b0b;
+      --text:#f6f6f6;
+      --muted:#b5b5b5;
+      --line:#1e1e1e;
+      --accent:#ffffff;
+      --radius:18px;
+      --trs:260ms cubic-bezier(.21,.72,.2,1);
+      --side-pad:80px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:"Inter",sans-serif;
+      line-height:1.7;
+      overflow-x:hidden;
+    }
+
+    /* NAV */
+    .nav-wrap{position:sticky;top:0;z-index:1000;backdrop-filter:blur(8px)}
+    nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:20px clamp(18px,4vw,40px);
+      background:rgba(11,11,11,.7);border-bottom:1px solid var(--line);
+      flex-wrap:wrap;
+    }
+    .brand img{height:120px;width:auto;mix-blend-mode:multiply;transition:transform .6s ease;}
+    .brand img:hover{transform:scale(1.05) rotate(-1deg);}
+    .menu{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center;}
+    .menu a{
+      color:var(--text);text-decoration:none;font-size:15px;
+      padding:8px 14px;border-radius:999px;border:1px solid transparent;
+      transition:transform var(--trs),background var(--trs),border-color var(--trs);
+    }
+    .menu a:hover{transform:translateY(-2px) scale(1.05);background:rgba(255,255,255,.06);border-color:var(--line)}
+
+    /* SOCIALS */
+    .socials{
+      display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);flex-wrap:wrap;
+    }
+    .socials span{font-weight:500;color:var(--text);}
+    .socials a{
+      color:var(--text);text-decoration:none;display:flex;align-items:center;justify-content:center;
+      width:28px;height:28px;border-radius:50%;border:1px solid var(--line);
+      transition:background var(--trs),transform var(--trs);
+    }
+    .socials a:hover{background:rgba(255,255,255,0.1);transform:translateY(-2px);}
+    .socials svg{width:16px;height:16px;stroke:var(--accent);}
+
+    /* HERO */
+    header.hero{text-align:center;padding:160px 20px 140px;background:radial-gradient(circle at center,#1a1a1a,transparent 60%);}
+    .hero h2{font-family:"Playfair Display",serif;font-size:clamp(34px,5vw,68px);}
+    .hero p{color:#b5b5b5;font-size:clamp(15px,1.4vw,20px);margin:18px auto 0;max-width:640px;}
+
+    /* SEKCJE */
+    section{padding:100px 0;max-width:1600px;margin:auto;}
+    .section-title{
+      font-family:"Playfair Display",serif;font-size:clamp(26px,4vw,40px);
+      margin-bottom:50px;position:relative;text-align:left;padding-left:var(--side-pad);
+    }
+    .section-title::after{
+      content:'';width:60px;height:2px;background:var(--accent);
+      position:absolute;left:var(--side-pad);bottom:-14px;
+    }
+
+    /* GALERIA 3x2 */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;padding:0 var(--side-pad);}
+    .gallery-item{
+      position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);
+      background:#0e0e0e;box-shadow:0 10px 25px rgba(0,0,0,0.35);
+    }
+    .gallery-item img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1s ease;}
+    .gallery-item:hover img{transform:scale(1.05);}
+    .caption{
+      position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.6);color:var(--accent);
+      text-align:center;padding:10px 0;font-size:16px;font-weight:500;opacity:0;transform:translateY(100%);transition:all .6s ease;
+    }
+    .gallery-item:hover .caption{opacity:1;transform:translateY(0);}
+
+    /* RESPONSYWNOŚĆ */
+    @media (max-width:1100px){
+      .gallery{grid-template-columns:repeat(2,1fr);gap:24px;}
+      .section-title{padding-left:40px;}
+      :root{--side-pad:40px;}
+    }
+    @media (max-width:700px){
+      nav{flex-direction:column;align-items:flex-start;gap:12px;}
+      .menu{justify-content:flex-start;gap:16px;}
+      .socials{align-self:flex-end;margin-top:8px;}
+      .gallery{grid-template-columns:1fr;gap:20px;}
+      header.hero{padding:120px 20px 100px;}
+      .brand img{height:90px;}
+    }
+
+    /* OFERTA */
+    .offer-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:28px;
+      padding:0 var(--side-pad);
+    }
+    .offer-item {
+      background:#111;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:28px;
+      text-align:center;
+      transition:transform var(--trs), box-shadow var(--trs), background var(--trs);
+      cursor:pointer;
+    }
+    .offer-item:hover {
+      transform:translateY(-4px);
+      background:#181818;
+      box-shadow:0 0 25px rgba(255,255,255,0.06);
+    }
+    .offer-item svg {width:34px;height:34px;stroke:#fff;margin-bottom:8px;}
+    .offer-item h4 {font-size:16px;font-weight:500;color:var(--accent);margin-top:6px;}
+
+    /* --- SEKCJA: Efekty przed i po (poziomy scroll + strzałki) --- */
+    .before-after{padding:100px 0;background:#0e0e0e;position:relative;}
+    .scroll-gallery{
+      display:flex;
+      gap:20px;
+      overflow-x:auto;
+      padding:0 var(--side-pad);
+      scroll-snap-type:x mandatory;
+      scrollbar-color:#444 #0e0e0e;
+    }
+    .scroll-gallery::-webkit-scrollbar{height:8px;}
+    .scroll-gallery::-webkit-scrollbar-thumb{background:#444;border-radius:10px;}
+    .scroll-gallery::-webkit-scrollbar-track{background:#0e0e0e;}
+    .scroll-item{
+      flex:0 0 380px;
+      scroll-snap-align:start;
+      border-radius:var(--radius);
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:#111;
+      box-shadow:0 8px 25px rgba(0,0,0,0.4);
+      transition:transform .4s ease;
+    }
+    .scroll-item:hover{transform:translateY(-4px);}
+    .scroll-item img{width:100%;height:100%;object-fit:cover;display:block;}
+    .scroll-caption{text-align:center;padding:14px;color:var(--muted);font-size:15px;}
+    .scroll-arrow{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      background:rgba(0,0,0,0.6);
+      border:1px solid var(--line);
+      border-radius:50%;
+      width:48px;
+      height:48px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition:.3s;
+      z-index:10;
+    }
+    .scroll-arrow:hover{background:rgba(255,255,255,0.1);}
+    .scroll-arrow.left{left:20px;}
+    .scroll-arrow.right{right:20px;}
+
+    /* POPUPY */
+    .popup {
+      display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+      background:rgba(0,0,0,0.85);backdrop-filter:blur(4px);
+      justify-content:center;align-items:center;z-index:2000;
+    }
+    .popup-content {
+      background:#111;border:1px solid var(--line);border-radius:var(--radius);
+      max-width:600px;padding:40px;color:var(--text);text-align:left;position:relative;
+      box-shadow:0 10px 30px rgba(0,0,0,0.5);animation:fadeIn .4s ease;
+    }
+    .popup-content h3 {font-family:"Playfair Display",serif;font-size:22px;margin-bottom:14px;}
+    .popup-content p, .popup-content ul {color:var(--muted);font-size:16px;line-height:1.6;}
+    .popup-content ul {margin-top:10px;padding-left:20px;}
+    .close-btn {position:absolute;top:12px;right:18px;background:none;border:none;color:#fff;font-size:26px;cursor:pointer;}
+    @keyframes fadeIn {from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+    /* CENNIK */
+    .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;padding:0 var(--side-pad);}
+    .pricing-item{background:#111;border:1px solid var(--line);border-radius:var(--radius);padding:28px;text-align:left;transition:.3s;box-shadow:0 10px 25px rgba(0,0,0,0.35);}
+    .pricing-item:hover{transform:translateY(-4px);background:#181818;box-shadow:0 0 25px rgba(255,255,255,0.06);}
+    .pricing-item h4{font-family:"Playfair Display",serif;font-size:20px;margin-bottom:10px;color:var(--accent);}
+    .pricing-item p{color:var(--muted);margin-bottom:10px;}
+    .price{font-weight:700;font-size:16px;color:#fff;background:#1c1c1c;border:1px solid #2b2b2b;padding:8px 14px;border-radius:8px;display:inline-block;}
+
+    /* FOOTER */
+    footer{background:#000;color:#ccc;text-align:center;padding:60px 20px;border-top:1px solid var(--line);}
+    footer a{color:#fff;text-decoration:none;}footer a:hover{text-decoration:underline;}
+    .footer-socials{margin-top:20px;display:flex;justify-content:center;gap:16px;}
+    .footer-socials a{border:1px solid var(--line);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;transition:.3s;}
+    .footer-socials a:hover{background:rgba(255,255,255,0.1);}
+    .footer-socials svg{width:18px;height:18px;stroke:var(--accent);}
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav>
+      <a class="brand" href="#top"><img src="269728792_105949958621970_8997668440521168095_n.png" alt="Logo ST-Garage Detailing"></a>
+      <div class="menu">
+        <a href="#portfolio">Nasze realizacje</a>
+        <a href="#beforeafter">Efekty przed i po</a>
+        <a href="#uslugi">Nasza oferta</a>
+        <a href="#cennik">Cennik</a>
+      </div>
+      <div class="socials">
+        <span>Media społecznościowe:</span>
+        <a href="https://www.facebook.com/profile.php?id=100076259902423&locale=pl_PL" title="Facebook" target="_blank"><i data-lucide="facebook"></i></a>
+        <a href="https://www.instagram.com/stgarage_detailing/" title="Instagram" target="_blank"><i data-lucide="instagram"></i></a>
+        <a href="https://www.tiktok.com/@stgaragedetailing" title="TikTok" target="_blank"><i data-lucide="music-2"></i></a>
+      </div>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <h2>Perfekcja w Detalu</h2>
+    <p>Profesjonalny detailing samochodowy. Ochrona lakieru, renowacja i pielęgnacja wnętrz — ST-Garage Detailing.</p>
+  </header>
+
+  <section id="portfolio">
+    <h3 class="section-title">Nasze realizacje</h3>
+    <div class="gallery">
+      <div class="gallery-item"><img src="489114211_694460396439284_9201835069607534369_n.jpg" alt=""><div class="caption">BMW X5M Competition</div></div>
+      <div class="gallery-item"><img src="481108698_665644579320866_199589702868057876_n.jpg" alt=""><div class="caption">BMW 740d</div></div>
+      <div class="gallery-item"><img src="481108856_666385405913450_4361147443874194575_n.jpg" alt=""><div class="caption">Porsche 911 Carrera Turbo S</div></div>
+      <div class="gallery-item"><img src="480902494_666386669246657_4798411491299782220_n.jpg" alt=""><div class="caption">BMW 320d M-Pakiet</div></div>
+      <div class="gallery-item"><img src="482068132_668500802368577_342771809458923484_n.jpg" alt=""><div class="caption">Mercedes C43 AMG</div></div>
+      <div class="gallery-item"><img src="539225470_799754979243158_5122118402401233791_n.jpg" alt=""><div class="caption">Audi Q5</div></div>
+    </div>
+  </section>
+
+  <!-- SEKCJA: Efekty przed i po (limit 10, z 1.jpg / 2.jpg / 3.jpg na końcu) -->
+  <section id="beforeafter" class="before-after">
+    <h3 class="section-title">Efekty przed i po</h3>
+    <div class="scroll-gallery" id="scrollGallery">
+      <div class="scroll-item"><img src="beforeafter1.jpg" alt="Efekt 1"><div class="scroll-caption">Efekt 1</div></div>
+      <div class="scroll-item"><img src="beforeafter2.jpg" alt="Efekt 2"><div class="scroll-caption">Efekt 2</div></div>
+      <div class="scroll-item"><img src="beforeafter3.jpg" alt="Efekt 3"><div class="scroll-caption">Efekt 3</div></div>
+      <div class="scroll-item"><img src="beforeafter4.jpg" alt="Efekt 4"><div class="scroll-caption">Efekt 4</div></div>
+      <div class="scroll-item"><img src="beforeafter5.jpg" alt="Efekt 5"><div class="scroll-caption">Efekt 5</div></div>
+      <div class="scroll-item"><img src="beforeafter6.jpg" alt="Efekt 6"><div class="scroll-caption">Efekt 6</div></div>
+      <div class="scroll-item"><img src="beforeafter7.jpg" alt="Efekt 7"><div class="scroll-caption">Efekt 7</div></div>
+      <!-- Podmienione 3 ostatnie sloty, aby nadal było 10 -->
+      <div class="scroll-item"><img src="1.jpg" alt="Efekt 8"><div class="scroll-caption">Efekt 8</div></div>
+      <div class="scroll-item"><img src="2.jpg" alt="Efekt 9"><div class="scroll-caption">Efekt 9</div></div>
+      <div class="scroll-item"><img src="3.jpg" alt="Efekt 10"><div class="scroll-caption">Efekt 10</div></div>
+    </div>
+    <div class="scroll-arrow left" id="scrollLeft"><i data-lucide="chevron-left"></i></div>
+    <div class="scroll-arrow right" id="scrollRight"><i data-lucide="chevron-right"></i></div>
+  </section>
+
+  <!-- OFERTA -->
+  <section id="uslugi">
+    <h3 class="section-title">Nasza oferta</h3>
+    <div class="offer-grid">
+      <div class="offer-item" id="cleaning"><i data-lucide="spray-can"></i><h4>Kompleksowe czyszczenie wnętrza</h4></div>
+      <div class="offer-item" id="ceramic"><i data-lucide="shield"></i><h4>Aplikacja powłok ceramicznych</h4></div>
+      <div class="offer-item" id="ppf"><i data-lucide="layers"></i><h4>Folie PPF</h4></div>
+      <div class="offer-item" id="correction"><i data-lucide="sparkles"></i><h4>Korekta lakieru</h4></div>
+      <div class="offer-item" id="upholstery"><i data-lucide="droplets"></i><h4>Pranie tapicerki</h4></div>
+      <div class="offer-item" id="salesprep"><i data-lucide="car-front"></i><h4>Przygotowanie auta do sprzedaży</h4></div>
+      <div class="offer-item" id="washing"><i data-lucide="shower-head"></i><h4>Mycie tradycyjne i detailingowe</h4></div>
+      <div class="offer-item" id="leather"><i data-lucide="sofa"></i><h4>Czyszczenie i konserwacja tapicerki skórzanej</h4></div>
+    </div>
+  </section>
+
+  <!-- POPUPY (8) -->
+  <div id="popupCleaning" class="popup"><div class="popup-content"><button class="close-btn">&times;</button><h3>Kompleksowe czyszczenie wnętrza – auto detailing na najwyższym poziomie</h3><p>Czyste, świeże i zadbane wnętrze samochodu to nie tylko komfort jazdy, ale też wizytówka kierowcy. Nasza usługa obejmuje dokładne czyszczenie każdego elementu kabiny – tapicerki, podsufitki, plastików, nawiewów i bagażnika. Stosujemy wyłącznie bezpieczne środki i urządzenia parowe, które usuwają zabrudzenia, bakterie i nieprzyjemne zapachy, pozostawiając wnętrze jak nowe.</p><ul><li>Dogłębne czyszczenie wnętrza i bagażnika</li><li>Odnawianie plastików i elementów skórzanych</li><li>Neutralizacja zapachów i dezynfekcja</li><li>Efekt świeżości i czystości jak z salonu</li></ul></div></div>
+
+  <div id="popupCeramic" class="popup"><div class="popup-content"><button class="close-btn">&times;</button><h3>Aplikacja powłoki ceramicznej – profesjonalna ochrona lakieru</h3><p>Powłoka ceramiczna tworzy trwałą, ochronną barierę na lakierze Twojego samochodu. Chroni przed promieniowaniem UV, solą drogową, brudem i mikrorysami, a jednocześnie nadaje głęboki połysk i efekt „mokrego lakieru”.</p><ul><li>Ochrona lakieru nawet do 5 lat</li><li>Hydrofobowy efekt – woda i brud spływają</li><li>Odporność na chemię i promieniowanie UV</li><li>Ułatwione mycie i pielęgnacja</li><li>Idealne przygotowanie pod dalszą pielęgnację</li></ul></div></div>
+
+  <div id="popupPPF" class="popup"><div class="popup-content"><button class="close-btn">&times;</button><h3>Zabezpieczenie lakieru folią PPF – maksymalna ochrona Twojego samochodu</h3><p>Folia ochronna PPF to najskuteczniejszy sposób zabezpieczenia karoserii przed uszkodzeniami mechanicznymi, odpryskami, zarysowaniami i warunkami atmosferycznymi. Jest w pełni przezroczysta, samoregenerująca i odporna na UV.</p><ul><li>Ochrona przed kamieniami, solą i drobnymi rysami</li><li>Efekt samoregeneracji pod wpływem ciepła</li><li>Odporność na promieniowanie UV i chemię</li><li>Bezbarwna, niewidoczna warstwa ochronna</li><li>Łatwe utrzymanie czystości</li></ul></div></div>
+
+  <div id="popupCorrection" class="popup"><div class="popup-content"><button class="close-btn">&times;</button><h3>Korekta lakieru – odzyskaj głębię koloru i blask swojego auta</h3><p>Korekta lakieru to precyzyjny proces polerowania, który usuwa mikrorysy, hologramy i oksydację z powierzchni. Przywracamy pierwotny kolor, połysk i idealną gładkość lakieru, przygotowując samochód do dalszej ochrony ceramicznej lub folii PPF.</p><ul><li>Usuwanie zarysowań i defektów lakieru</li><li>Przywrócenie blasku i głębi koloru</li><li>Efekt „show car” – jak z salonu</li><li>Idealne przygotowanie pod zabezpieczenie</li></ul></div></div>
+
+  <div id="popupUpholstery" class="popup"><div class="popup-content"><button class="close-btn">&times;</button><h3>Pranie tapicerki – świeżość i czystość wnętrza</h3><p>Dogłębne pranie ekstrakcyjne tapicerki materiałowej lub skórzanej usuwa brud, plamy i alergeny. Stosujemy profesjonalne środki, które nie niszczą tkanin i gwarantują długotrwały efekt czystości.</p><ul><li>Skuteczne usuwanie plam i zabrudzeń</li><li>Bezpieczne środki dla tkanin i skóry</li><li>Neutralizacja zapachów</li><li>Efekt nowego wnętrza</li></ul></div></div>
+
+  <div id="popupSalesprep" class="popup"><div class="popup-content"><button class="close-btn">&times;</button><h3>Przygotowanie auta do sprzedaży – zrób najlepsze wrażenie</h3><p>Kompleksowe czyszczenie zewnętrzne i wewnętrzne, renowacja lakieru i wnętrza — wszystko, by Twoje auto prezentowało się perfekcyjnie i zwiększyło swoją wartość przy sprzedaży.</p><ul><li>Mycie i detailing zewnętrzny</li><li>Czyszczenie i odświeżenie wnętrza</li><li>Odnowienie lakieru i detali</li><li>Gotowość do zdjęć sprzedażowych</li></ul></div></div>
+
+  <div id="popupWashing" class="popup"><div class="popup-content"><button class="close-btn">&times;</button><h3>Mycie tradycyjne i detailingowe – bezpieczne i skuteczne</h3><p>Stosujemy technikę „na dwa wiadra”, używamy miękkich rękawic i szamponów o neutralnym pH. Dzięki temu lakier pozostaje bez zarysowań i zachowuje połysk.</p><ul><li>Bezpieczne mycie bez rysowania</li><li>Usuwanie smoły, owadów i pyłów metalicznych</li><li>Ręczne osuszanie mikrofibrą</li><li>Efekt czystego, lśniącego auta</li></ul></div></div>
+
+  <div id="popupLeather" class="popup"><div class="popup-content"><button class="close-btn">&times;</button><h3>Czyszczenie i konserwacja tapicerki skórzanej – luksus w dotyku</h3><p>Skóra wymaga odpowiedniej pielęgnacji, aby zachować elastyczność i elegancki wygląd. Oferujemy czyszczenie, odżywianie i impregnację, które przywracają jej pierwotny blask.</p><ul><li>Usuwanie zabrudzeń i przebarwień</li><li>Odżywianie i regeneracja skóry</li><li>Impregnacja przed wysychaniem i pękaniem</li><li>Satynowy, świeży wygląd</li></ul></div></div>
+
+  <!-- CENNIK -->
+  <section id="cennik">
+    <h3 class="section-title">Cennik usług</h3>
+    <div class="pricing-grid">
+      <div class="pricing-item"><h4>Mycie ręczne + deironizacja</h4><p>Delikatne, ręczne mycie z neutralnym pH oraz usunięcie metalicznych zanieczyszczeń z lakieru i felg.</p><span class="price">od 120 zł</span></div>
+      <div class="pricing-item"><h4>Renowacja lakieru (1 etap)</h4><p>Usuwanie mikrozarysowań i oksydacji lakieru przywracające głębię koloru i połysk.</p><span class="price">od 450 zł</span></div>
+      <div class="pricing-item"><h4>Powłoka ceramiczna</h4><p>Trwała ochrona lakieru przed brudem, promieniowaniem UV i mikrozarysowaniami.</p><span class="price">od 1200 zł</span></div>
+      <div class="pricing-item"><h4>Detailing wnętrza</h4><p>Kompleksowe czyszczenie i odświeżenie wnętrza pojazdu – plastiki, dywaniki, tapicerka.</p><span class="price">od 350 zł</span></div>
+      <div class="pricing-item"><h4>Pranie tapicerki</h4><p>Dogłębne pranie ekstrakcyjne i usuwanie plam z tapicerki materiałowej lub skórzanej.</p><span class="price">od 300 zł</span></div>
+      <div class="pricing-item"><h4>Pakiet Premium</h4><p>Kompleksowy detailing z powłoką ceramiczną i pielęgnacją wnętrza – pełna metamorfoza auta.</p><span class="price">od 1800 zł</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="contact">
+      <strong>ST-Garage Detailing</strong><br>
+      ul. Warszawska 123, 32-500 Chrzanów<br>
+      📞 <a href="tel:+48500600600">+48 500 600 600</a><br>
+      ✉️ <a href="mailto:kontakt@stgarage.pl">kontakt@stgarage.pl</a>
+    </div>
+
+    <div class="footer-socials">
+      <a href="https://www.facebook.com/profile.php?id=100076259902423&locale=pl_PL" target="_blank" title="Facebook"><i data-lucide="facebook"></i></a>
+      <a href="https://www.instagram.com/stgarage_detailing/" target="_blank" title="Instagram"><i data-lucide="instagram"></i></a>
+      <a href="https://www.tiktok.com/@stgaragedetailing" target="_blank" title="TikTok"><i data-lucide="music-2"></i></a>
+    </div>
+
+    <p>© <span id="year"></span> ST-Garage Detailing — Wszystkie prawa zastrzeżone.</p>
+  </footer>
+
+  <script>
+    // Ikony i rok
+    lucide.createIcons();
+    document.getElementById('year').textContent=new Date().getFullYear();
+
+    // Reużywalna funkcja popupów
+    const showPopup=(btn,popup)=>{
+      btn.addEventListener('click',()=>popup.style.display='flex');
+      popup.addEventListener('click',e=>{if(e.target===popup)popup.style.display='none';});
+      popup.querySelector('.close-btn').addEventListener('click',()=>popup.style.display='none');
+    };
+
+    // Mapowanie przycisk -> popup
+    const popupPairs=[
+      ['cleaning','popupCleaning'],
+      ['ceramic','popupCeramic'],
+      ['ppf','popupPPF'],
+      ['correction','popupCorrection'],
+      ['upholstery','popupUpholstery'],
+      ['salesprep','popupSalesprep'],
+      ['washing','popupWashing'],
+      ['leather','popupLeather']
+    ];
+    popupPairs.forEach(([btnId,popupId])=>{
+      const btn=document.getElementById(btnId);
+      const popup=document.getElementById(popupId);
+      if(btn&&popup) showPopup(btn,popup);
+    });
+
+    // Strzałki przewijania galerii „przed i po”
+    const scrollGallery=document.getElementById('scrollGallery');
+    document.getElementById('scrollLeft').addEventListener('click',()=>scrollGallery.scrollBy({left:-400,behavior:'smooth'}));
+    document.getElementById('scrollRight').addEventListener('click',()=>scrollGallery.scrollBy({left:400,behavior:'smooth'}));
+  </script>
+</body>
+</html>
